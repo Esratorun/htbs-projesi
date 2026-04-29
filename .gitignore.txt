@@ -1,0 +1,19 @@
+# Şifreler ve Ortam Değişkenleri (GİZLİ KALMALI)
+.streamlit/secrets.toml
+secrets.toml
+.env
+
+# Sanal Ortamlar (Senin ve Dilara'nın klasörleri)
+.venv/
+venv_yeni/
+venv/
+env/
+
+# Python Derleme Dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+
+# İşletim Sistemi Dosyaları
+.DS_Store
+Thumbs.db

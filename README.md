@@ -1,4 +1,4 @@
-# 🚂 Tren Bileti Otomasyonu (HTBS)
+<img width="1267" height="942" alt="image" src="https://github.com/user-attachments/assets/fbd47a74-e89a-46c1-8d7c-1ee4dfa527f2" /># 🚂 Tren Bileti Otomasyonu (HTBS)
 
 Bu proje, modern web teknolojileri ve Python ekosistemi kullanılarak geliştirilmiş, uçtan uca bir Hızlı Tren Biletleme Sistemidir. Kullanıcıların sefer araması yapmasına, interaktif vagon planı üzerinden dinamik olarak koltuk seçmesine ve güvenli bir şekilde bilet almasına olanak tanır.
 
@@ -24,5 +24,5 @@ Projeyi kendi yerel ortamınızda çalıştırmak için aşağıdaki adımları 
 
 ### 1. Depoyu Klonlayın
 ```bash
-git clone [https://github.com/kullaniciadi/senin-projen.git](https://github.com/kullaniciadi/senin-projen.git)
-cd senin-projen
+git clone https://github.com/Esratorun/htbs-projesi.git
+cd htbs-projesi

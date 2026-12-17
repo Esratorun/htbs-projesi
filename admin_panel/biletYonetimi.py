@@ -94,8 +94,10 @@ def goster():
             if st.form_submit_button("🎟️ Bileti Oluştur", type="primary"):
                 y_pnr = generate_pnr()
                 execute_query(
-                    f"INSERT INTO biletler (pnr, kullanici_tc, sefer_id, koltuk_no, fiyat, odeme_durumu, bilet_durumu) VALUES ('{y_pnr}', '{yolcu}', '{s_id}', '{secilen_k}', {fiyat}, 'Gise Nakit', 'Aktif')")
-                execute_query(f"UPDATE seferler SET satilan = satilan + 1 WHERE sefer_id = '{s_id}'")
+                    "INSERT INTO biletler (pnr, kullanici_tc, sefer_id, koltuk_no, fiyat, odeme_durumu, bilet_durumu) "
+                    "VALUES (:pnr, :tc, :sid, :koltuk, :fiyat, 'Gise Nakit', 'Aktif')",
+                    {"pnr": y_pnr, "tc": str(yolcu), "sid": str(s_id), "koltuk": str(secilen_k), "fiyat": float(fiyat)})
+                execute_query("UPDATE seferler SET satilan = satilan + 1 WHERE sefer_id = :sid", {"sid": str(s_id)})
                 st.balloons();
                 st.success(f"Bilet Hazır! PNR: {y_pnr}");
                 time.sleep(1);
@@ -127,7 +129,8 @@ def goster():
 
                 yeni_k = st.selectbox("Mevcut Boş Koltuklar", bos_k, key="edit_seat_select")
                 if st.button("💾 Koltuğu Güncelle", use_container_width=True, type="primary"):
-                    execute_query(f"UPDATE biletler SET koltuk_no = '{yeni_k}' WHERE pnr = '{pnr_kod}'")
+                    execute_query("UPDATE biletler SET koltuk_no = :koltuk WHERE pnr = :pnr",
+                                  {"koltuk": str(yeni_k), "pnr": str(pnr_kod)})
                     st.toast("Koltuk Güncellendi!");
                     time.sleep(1);
                     st.rerun()
@@ -136,8 +139,8 @@ def goster():
                 st.write("🚫 **Durum Yönetimi**")
                 if bilet_verisi["bilet_durumu"] == "Aktif":
                     if st.button("🛑 Bileti İptal Et", use_container_width=True):
-                        execute_query(f"UPDATE biletler SET bilet_durumu = 'Iptal Edildi' WHERE pnr = '{pnr_kod}'")
-                        execute_query(f"UPDATE seferler SET satilan = satilan - 1 WHERE sefer_id = '{mevcut_sefer}'")
+                        execute_query("UPDATE biletler SET bilet_durumu = 'Iptal Edildi' WHERE pnr = :pnr", {"pnr": str(pnr_kod)})
+                        execute_query("UPDATE seferler SET satilan = satilan - 1 WHERE sefer_id = :sid", {"sid": str(mevcut_sefer)})
                         st.rerun()
                 else:
                     st.warning("Bilet Zaten İptal.")
@@ -146,8 +149,8 @@ def goster():
                 st.write("🗑️ **Veri Yönetimi**")
                 if st.button("🗑️ Kaydı Tamamen Sil", use_container_width=True):
                     if bilet_verisi["bilet_durumu"] == "Aktif":
-                        execute_query(f"UPDATE seferler SET satilan = satilan - 1 WHERE sefer_id = '{mevcut_sefer}'")
-                    execute_query(f"DELETE FROM biletler WHERE pnr = '{pnr_kod}'")
+                        execute_query("UPDATE seferler SET satilan = satilan - 1 WHERE sefer_id = :sid", {"sid": str(mevcut_sefer)})
+                    execute_query("DELETE FROM biletler WHERE pnr = :pnr", {"pnr": str(pnr_kod)})
                     st.toast("Kayıt Silindi!");
                     time.sleep(1);
                     st.rerun()

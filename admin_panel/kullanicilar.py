@@ -83,8 +83,10 @@ def goster():
                     try:
                         ad_temiz = tr_to_en(yeni_ad)
                         email_temiz = tr_to_en(yeni_email)
-                        sorgu = f"INSERT INTO kullanicilar (tc_kimlik, ad_soyad, email, sifre, rol, durum) VALUES ('{yeni_tc}', '{ad_temiz}', '{email_temiz}', '{yeni_sifre}', '{yeni_rol}', '{yeni_durum}')"
-                        execute_query(sorgu)
+                        sorgu = ("INSERT INTO kullanicilar (tc_kimlik, ad_soyad, email, sifre, rol, durum) "
+                                 "VALUES (:tc, :ad, :email, :sifre, :rol, :durum)")
+                        execute_query(sorgu, {"tc": yeni_tc, "ad": ad_temiz, "email": email_temiz,
+                                              "sifre": yeni_sifre, "rol": yeni_rol, "durum": yeni_durum})
 
                         st.balloons()
                         st.toast(f"Başarılı! {ad_temiz} eklendi.", icon="🎉")
@@ -147,7 +149,9 @@ def goster():
 
                             if st.form_submit_button("💾 Kaydet"):
                                 execute_query(
-                                    f"UPDATE kullanicilar SET ad_soyad='{tr_to_en(d_ad)}', email='{tr_to_en(d_email)}', sifre='{d_sifre}', rol='{d_rol}' WHERE tc_kimlik='{secilen_tc}'")
+                                    "UPDATE kullanicilar SET ad_soyad=:ad, email=:email, sifre=:sifre, rol=:rol WHERE tc_kimlik=:tc",
+                                    {"ad": tr_to_en(d_ad), "email": tr_to_en(d_email), "sifre": d_sifre,
+                                     "rol": d_rol, "tc": str(secilen_tc)})
                                 st.toast("Güncellendi!", icon="💾")
                                 time.sleep(1)
                                 st.rerun()
@@ -158,12 +162,13 @@ def goster():
                         if st.button(btn_label, use_container_width=True):
                             yeni_durum = "Aktif" if u_data["durum"] == "Banli" else "Banli"
                             execute_query(
-                                f"UPDATE kullanicilar SET durum='{yeni_durum}' WHERE tc_kimlik='{secilen_tc}'")
+                                "UPDATE kullanicilar SET durum=:durum WHERE tc_kimlik=:tc",
+                                {"durum": yeni_durum, "tc": str(secilen_tc)})
                             st.rerun()
                     with c_sil:
                         if st.button("🗑️ Tamamen Sil", type="primary", use_container_width=True):
                             try:
-                                execute_query(f"DELETE FROM kullanicilar WHERE tc_kimlik='{secilen_tc}'")
+                                execute_query("DELETE FROM kullanicilar WHERE tc_kimlik=:tc", {"tc": str(secilen_tc)})
                                 st.success("Silindi!")
                                 time.sleep(1)
                                 st.rerun()

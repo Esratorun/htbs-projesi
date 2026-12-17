@@ -103,11 +103,13 @@ def goster():
                         varis_temiz = tr_to_en(y_varis)
                         tip_temiz = tr_to_en(y_tip)
 
-                        sorgu = f"""
+                        sorgu = """
                             INSERT INTO seferler (sefer_id, kalkis, varis, tarih, saat, fiyat, kapasite, satilan, tren_tipi)
-                            VALUES ('{id_temiz}', '{kalkis_temiz}', '{varis_temiz}', '{y_tarih}', '{y_saat.strftime('%H:%M')}', {y_fiyat}, {y_kapasite}, 0, '{tip_temiz}')
+                            VALUES (:sid, :kalkis, :varis, :tarih, :saat, :fiyat, :kapasite, 0, :tip)
                         """
-                        execute_query(sorgu)
+                        execute_query(sorgu, {"sid": id_temiz, "kalkis": kalkis_temiz, "varis": varis_temiz,
+                                              "tarih": str(y_tarih), "saat": y_saat.strftime('%H:%M'),
+                                              "fiyat": float(y_fiyat), "kapasite": int(y_kapasite), "tip": tip_temiz})
                         st.balloons()
                         st.success(f"✅ {id_temiz} kodlu sefer veritabanına eklendi!")
                         time.sleep(1)
@@ -155,12 +157,14 @@ def goster():
                             e_kapasite = st.number_input("Kapasite", value=int(s_verisi["kapasite"]))
 
                         if st.form_submit_button("💾 Değişiklikleri Kaydet"):
-                            execute_query(f"""
+                            execute_query("""
                                 UPDATE seferler SET 
-                                kalkis='{tr_to_en(e_kalkis)}', varis='{tr_to_en(e_varis)}', 
-                                fiyat={e_fiyat}, tarih='{e_tarih}', saat='{e_saat}', kapasite={e_kapasite}
-                                WHERE sefer_id='{secili_id}'
-                            """)
+                                kalkis=:kalkis, varis=:varis, 
+                                fiyat=:fiyat, tarih=:tarih, saat=:saat, kapasite=:kapasite
+                                WHERE sefer_id=:sid
+                            """, {"kalkis": tr_to_en(e_kalkis), "varis": tr_to_en(e_varis), "fiyat": float(e_fiyat),
+                                  "tarih": str(e_tarih), "saat": str(e_saat), "kapasite": int(e_kapasite),
+                                  "sid": str(secili_id)})
                             st.toast("Sefer Güncellendi!", icon="✅")
                             time.sleep(1)
                             st.rerun()
@@ -171,7 +175,7 @@ def goster():
                         st.error(
                             f"⚠️ Bu seferde satılmış {s_verisi['satilan']} bilet var! Önce biletleri silmelisiniz.")
                     else:
-                        execute_query(f"DELETE FROM seferler WHERE sefer_id = '{secili_id}'")
+                        execute_query("DELETE FROM seferler WHERE sefer_id = :sid", {"sid": str(secili_id)})
                         st.success(f"✅ {secili_id} seferi silindi!")
                         time.sleep(1)
                         st.rerun()

@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import time
 import random
@@ -112,14 +113,14 @@ with col_fatura:
     st.markdown(f"""
     <div class="summary-card">
         <div class="summary-title">🧾 Bilet Özeti</div>
-        <div class="summary-row"><span>Gidiş Yönü:</span> <b>{g_sefer.get('kalkis')} ➔ {g_sefer.get('varis')}</b></div>
-        <div class="summary-row"><span>Gidiş Koltuk:</span> <b>{', '.join(g_koltuklar)}</b></div>
+        <div class="summary-row"><span>Gidiş Yönü:</span> <b>{escape(str(g_sefer.get('kalkis')))} ➔ {escape(str(g_sefer.get('varis')))}</b></div>
+        <div class="summary-row"><span>Gidiş Koltuk:</span> <b>{escape(str(', '.join(g_koltuklar)))}</b></div>
     """, unsafe_allow_html=True)
 
     if is_gidis_donus:
         st.markdown(f"""
-        <div class="summary-row"><span>Dönüş Yönü:</span> <b>{d_sefer.get('kalkis')} ➔ {d_sefer.get('varis')}</b></div>
-        <div class="summary-row"><span>Dönüş Koltuk:</span> <b>{', '.join(d_koltuklar)}</b></div>
+        <div class="summary-row"><span>Dönüş Yönü:</span> <b>{escape(str(d_sefer.get('kalkis')))} ➔ {escape(str(d_sefer.get('varis')))}</b></div>
+        <div class="summary-row"><span>Dönüş Koltuk:</span> <b>{escape(str(', '.join(d_koltuklar)))}</b></div>
         """, unsafe_allow_html=True)
 
     st.markdown(
@@ -151,7 +152,7 @@ with col_fatura:
 
     if st.session_state.indirim_tutari > 0:
         st.markdown(
-            f"<div class='summary-row' style='color:#ffeb3b;'><span>İndirim ({st.session_state.uygulanan_kupon}):</span> <b>-{st.session_state.indirim_tutari:,.2f} ₺</b></div>",
+            f"<div class='summary-row' style='color:#ffeb3b;'><span>İndirim ({escape(str(st.session_state.uygulanan_kupon))}):</span> <b>-{st.session_state.indirim_tutari:,.2f} ₺</b></div>",
             unsafe_allow_html=True)
         st.markdown(
             f"<div class='total-price-box'><span class='old-price'>{ilk_toplam_tutar:,.2f} ₺</span>{son_tutar:,.2f} ₺</div>",

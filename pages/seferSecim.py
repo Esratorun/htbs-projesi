@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import time
 
@@ -79,14 +80,14 @@ if gidis_hazir or donus_hazir:
         toplam_fiyat += gidis_sefer['fiyat']
         # color: #111 (Siyah) yapıldı
         st.markdown(
-            f"<h4 style='margin:0; color:#111;'>🔵 Gidiş: {gidis_sefer['kalkis']} - {gidis_sefer['varis']} ({gidis_sefer['saat']})</h4>",
+            f"<h4 style='margin:0; color:#111;'>🔵 Gidiş: {escape(str(gidis_sefer['kalkis']))} - {escape(str(gidis_sefer['varis']))} ({escape(str(gidis_sefer['saat']))})</h4>",
             unsafe_allow_html=True)
 
     if is_gidis_donus and donus_hazir:
         toplam_fiyat += donus_sefer['fiyat']
         # color: #111 (Siyah) yapıldı
         st.markdown(
-            f"<h4 style='margin-top:10px; color:#111;'>🔴 Dönüş: {donus_sefer['kalkis']} - {donus_sefer['varis']} ({donus_sefer['saat']})</h4>",
+            f"<h4 style='margin-top:10px; color:#111;'>🔴 Dönüş: {escape(str(donus_sefer['kalkis']))} - {escape(str(donus_sefer['varis']))} ({escape(str(donus_sefer['saat']))})</h4>",
             unsafe_allow_html=True)
 
     toplam_fiyat = toplam_fiyat * st.session_state.yolcu_sayisi
@@ -201,18 +202,18 @@ with col_liste:
             c_saat, c_sure, c_detay, c_fiyat = st.columns([1.5, 2, 2, 1.5], vertical_alignment="center")
 
             with c_saat:
-                st.markdown(f"<div class='time-text'>{sefer['saat']}</div>", unsafe_allow_html=True)
-                st.markdown(f"<div class='city-text'>{sefer['kalkis']}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='time-text'>{escape(str(sefer['saat']))}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='city-text'>{escape(str(sefer['kalkis']))}</div>", unsafe_allow_html=True)
             with c_sure:
-                st.markdown(f"<div class='duration-box'>🚆 Sefer No: <b>#{sefer['sefer_id']}</b></div>",
+                st.markdown(f"<div class='duration-box'>🚆 Sefer No: <b>#{escape(str(sefer['sefer_id']))}</b></div>",
                             unsafe_allow_html=True)
             with c_detay:
                 st.markdown(
-                    f"<span class='badge-type'>🚆 {sefer['tren_tipi']}</span> <span class='badge-occupancy {occ_class}'>{occ_text} (%{doluluk_yuzde})</span>",
+                    f"<span class='badge-type'>🚆 {escape(str(sefer['tren_tipi']))}</span> <span class='badge-occupancy {occ_class}'>{occ_text} (%{doluluk_yuzde})</span>",
                     unsafe_allow_html=True)
                 st.caption(f"💺 Kalan Koltuk: **{kalan_koltuk}**")
             with c_fiyat:
-                st.markdown(f"<div class='price-text'>{sefer['fiyat']} ₺</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='price-text'>{escape(str(sefer['fiyat']))} ₺</div>", unsafe_allow_html=True)
 
                 if aktif_yon == "Gidiş":
                     is_selected = st.session_state.secilen_sefer_gidis and st.session_state.secilen_sefer_gidis['sefer_id'] == sefer['sefer_id']

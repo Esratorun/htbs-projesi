@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import pandas as pd
 from datetime import date
@@ -140,7 +141,7 @@ def goster():
                 secili_id = s_verisi["sefer_id"]
 
                 st.markdown(
-                    f"<div class='secili-sefer-kart'>📍 <b>Seçili Sefer:</b> {secili_id} | {s_verisi['kalkis']} ➔ {s_verisi['varis']}</div>",
+                    f"<div class='secili-sefer-kart'>📍 <b>Seçili Sefer:</b> {secili_id} | {escape(str(s_verisi['kalkis']))} ➔ {escape(str(s_verisi['varis']))}</div>",
                     unsafe_allow_html=True)
 
                 # --- DÜZENLEME FORMU ---

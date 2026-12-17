@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import time
 import pandas as pd
@@ -117,8 +118,8 @@ def goster():
                 k_data = df.iloc[s_indeks]
                 k_id = int(k_data["id"])
 
-                st.markdown(f"""<div class='kampanya-kart'>🔥 <b>Seçili:</b> {k_data['ad']} <br> 
-                            <b>Kupon:</b> {k_data['kod']} | <b>Durum:</b> {k_data['durum']}</div>""",
+                st.markdown(f"""<div class='kampanya-kart'>🔥 <b>Seçili:</b> {escape(str(k_data['ad']))} <br> 
+                            <b>Kupon:</b> {escape(str(k_data['kod']))} | <b>Durum:</b> {escape(str(k_data['durum']))}</div>""",
                             unsafe_allow_html=True)
 
                 with st.expander("📝 Kampanya Bilgilerini Güncelle", expanded=True):

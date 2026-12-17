@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import time
 import random
@@ -115,7 +116,7 @@ def goster():
             mevcut_sefer = bilet_verisi["sefer_id"]
 
             st.markdown(
-                f"<div class='status-card'>📎 <b>Seçili Bilet:</b> {pnr_kod} | <b>Mevcut Koltuk:</b> {bilet_verisi['koltuk_no']}</div>",
+                f"<div class='status-card'>📎 <b>Seçili Bilet:</b> {escape(str(pnr_kod))} | <b>Mevcut Koltuk:</b> {escape(str(bilet_verisi['koltuk_no']))}</div>",
                 unsafe_allow_html=True)
 
             panel_col1, panel_col2, panel_col3 = st.columns([1.2, 1, 1], gap="medium")

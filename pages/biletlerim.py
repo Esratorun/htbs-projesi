@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import pandas as pd
 import time
@@ -108,16 +109,16 @@ try:
             st.markdown(f"""
             <div class="{card_class}">
                 <div class="ticket-header">
-                    <span>📍 {row['kalkis']} ➔ {row['varis']}</span>
+                    <span>📍 {escape(str(row['kalkis']))} ➔ {escape(str(row['varis']))}</span>
                     {durum_html}
                 </div>
                 <div class="ticket-detail">
-                    <b>🎫 PNR Kodu:</b> <span class="pnr-text">{row['pnr']}</span><br>
-                    <b>📅 Tarih:</b> {row['tarih']} | <b>🕒 Saat:</b> {row['saat']}<br>
-                    <b>🚄 Tren Bilgisi:</b> {row['tren_tipi']} (Sefer No: #{row['sefer_id']})<br>
-                    <b>👤 Yolcu:</b> {row['ad_soyad']} ({row['cinsiyet']}) | <b>💰 Tutar:</b> {row.get('fiyat', '---')} TL<br>
+                    <b>🎫 PNR Kodu:</b> <span class="pnr-text">{escape(str(row['pnr']))}</span><br>
+                    <b>📅 Tarih:</b> {escape(str(row['tarih']))} | <b>🕒 Saat:</b> {escape(str(row['saat']))}<br>
+                    <b>🚄 Tren Bilgisi:</b> {escape(str(row['tren_tipi']))} (Sefer No: #{escape(str(row['sefer_id']))})<br>
+                    <b>👤 Yolcu:</b> {escape(str(row['ad_soyad']))} ({escape(str(row['cinsiyet']))}) | <b>💰 Tutar:</b> {escape(str(row.get('fiyat', '---')))} TL<br>
                     <br>
-                    <b>💺 Koltuk Numaranız:</b> <span class="badge">{row['koltuk_no']}</span>
+                    <b>💺 Koltuk Numaranız:</b> <span class="badge">{escape(str(row['koltuk_no']))}</span>
                 </div>
             </div>
             """, unsafe_allow_html=True)

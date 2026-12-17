@@ -52,6 +52,8 @@ if not st.session_state.admin_logged_in:
                 query = "SELECT * FROM kullanicilar WHERE email = :email AND rol = 'Admin'"
                 admin_check = get_data(query, {"email": user_email})
                 admin_check = admin_check[admin_check["sifre"].map(lambda s: dogrula(pw, s))] if not admin_check.empty else admin_check
+                if not admin_check.empty and "durum" in admin_check:
+                    admin_check = admin_check[admin_check["durum"] != "Banli"]
                 if not admin_check.empty:
                     st.session_state.admin_logged_in = True
                     st.rerun()

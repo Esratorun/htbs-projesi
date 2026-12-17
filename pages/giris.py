@@ -90,6 +90,9 @@ with st.container(border=True):
                     user_data = get_data(query, {"tc": tc_giris})
 
                     if not user_data.empty and dogrula(sifre_giris, user_data.iloc[0]["sifre"]):
+                        if str(user_data.iloc[0].get("durum")) == "Banli":
+                            st.error("❌ Hesabınız engellenmiştir.")
+                            st.stop()
                         user_info = user_data.iloc[0].to_dict()
                         eski = user_info.pop('sifre', None)
                         if eski and not ozet_mi(eski):

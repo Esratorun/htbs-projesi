@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import streamlit.components.v1 as components
 import pandas as pd
@@ -197,12 +198,12 @@ with col_liste:
                 st.markdown(f"""
                 <div class="list-card">
                     <div style="width: 70%;">
-                        <div style="font-size:18px; font-weight:bold; color:#111;">{row['kalkis']} - {row['varis']} {row['tren_tipi']}</div>
-                        <div style="font-size:13px; color:#666; margin-bottom:8px;">📍 {row['kalkis']} ➔ {row['varis']} &nbsp;|&nbsp; 📅 {row['tarih']} &nbsp;|&nbsp; 🕒 {row['saat']}</div>
-                        <span class="service-badge">🚆 {row['tren_tipi']}</span><span class="service-badge">🎟️ Online Bilet</span>
+                        <div style="font-size:18px; font-weight:bold; color:#111;">{escape(str(row['kalkis']))} - {escape(str(row['varis']))} {escape(str(row['tren_tipi']))}</div>
+                        <div style="font-size:13px; color:#666; margin-bottom:8px;">📍 {escape(str(row['kalkis']))} ➔ {escape(str(row['varis']))} &nbsp;|&nbsp; 📅 {escape(str(row['tarih']))} &nbsp;|&nbsp; 🕒 {escape(str(row['saat']))}</div>
+                        <span class="service-badge">🚆 {escape(str(row['tren_tipi']))}</span><span class="service-badge">🎟️ Online Bilet</span>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:22px; font-weight:900; color:#d32f2f; margin-bottom:5px;">{row['fiyat']} ₺</div>
+                        <div style="font-size:22px; font-weight:900; color:#d32f2f; margin-bottom:5px;">{escape(str(row['fiyat']))} ₺</div>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)

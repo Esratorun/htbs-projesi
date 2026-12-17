@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import time
 from guvenlik import hashle
@@ -134,7 +135,7 @@ def goster():
                 secilen_tc = u_data["tc_kimlik"]
 
                 st.markdown(
-                    f"<div class='secili-kisi-kart'><b>Seçilen:</b> {u_data['ad_soyad']} | <b>Durum:</b> {u_data['durum']}</div>",
+                    f"<div class='secili-kisi-kart'><b>Seçilen:</b> {escape(str(u_data['ad_soyad']))} | <b>Durum:</b> {escape(str(u_data['durum']))}</div>",
                     unsafe_allow_html=True)
 
                 if secilen_tc == "00000000000":

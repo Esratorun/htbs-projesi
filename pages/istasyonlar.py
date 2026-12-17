@@ -1,3 +1,4 @@
+from html import escape
 import streamlit as st
 import streamlit.components.v1 as components
 import pandas as pd
@@ -119,15 +120,15 @@ with col_liste:
                 aktif_rozet = "<span class='badge badge-active-route'>✨ Aktif Sefer Bulunuyor</span>"
 
             st.markdown(f"""
-                <div class="station-title">{ist['isim']}</div>
+                <div class="station-title">{escape(str(ist['isim']))}</div>
                 <div>
-                    <span class="badge badge-city">📍 {ist['sehir']}</span>
-                    <span class="badge {yogunluk_class}">{yogunluk_ikon} Yoğunluk: {ist['yogunluk']}</span>
+                    <span class="badge badge-city">📍 {escape(str(ist['sehir']))}</span>
+                    <span class="badge {yogunluk_class}">{yogunluk_ikon} Yoğunluk: {escape(str(ist['yogunluk']))}</span>
                     {aktif_rozet}
                 </div>
                 <div style="margin-top: 10px;">
-                    <div class="station-info">🕐 <b>Çalışma Saatleri:</b> {ist['saat']}</div>
-                    <div class="station-info">📞 <b>İletişim:</b> {ist['tel']}</div>
+                    <div class="station-info">🕐 <b>Çalışma Saatleri:</b> {escape(str(ist['saat']))}</div>
+                    <div class="station-info">📞 <b>İletişim:</b> {escape(str(ist['tel']))}</div>
                 </div>
             """, unsafe_allow_html=True)
 

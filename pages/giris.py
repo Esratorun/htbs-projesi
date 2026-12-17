@@ -2,6 +2,7 @@ import streamlit as st
 import time
 import pandas as pd
 from datetime import date
+from guvenlik import dogrula, hashle, ozet_mi
 from database import get_data, execute_query
 
 # --- SAYFA AYARLARI ---
@@ -85,11 +86,15 @@ with st.container(border=True):
                     st.error("⚠️ Lütfen şifrenizi giriniz.")
                 else:
                     # Veritabanı sorgusu
-                    query = "SELECT * FROM kullanicilar WHERE tc_kimlik = :tc AND sifre = :pw"
-                    user_data = get_data(query, {"tc": tc_giris, "pw": sifre_giris})
+                    query = "SELECT * FROM kullanicilar WHERE tc_kimlik = :tc"
+                    user_data = get_data(query, {"tc": tc_giris})
 
-                    if not user_data.empty:
+                    if not user_data.empty and dogrula(sifre_giris, user_data.iloc[0]["sifre"]):
                         user_info = user_data.iloc[0].to_dict()
+                        eski = user_info.pop('sifre', None)
+                        if eski and not ozet_mi(eski):
+                            execute_query("UPDATE kullanicilar SET sifre = :s WHERE tc_kimlik = :tc",
+                                          {"s": hashle(sifre_giris), "tc": tc_giris})
 
                         # KeyError: 'ad' hatasına karşı güvenli çekim
                         isim = user_info.get('ad') or user_info.get('ad_soyad') or "Kullanıcı"
@@ -131,6 +136,8 @@ with st.container(border=True):
             if st.button("HESAP OLUŞTUR", type="primary"):
                 if not yeni_ad or not yeni_soyad or len(yeni_tc) != 11 or not yeni_tc.isdigit():
                     st.warning("⚠️ Lütfen bilgileri eksiksiz ve 11 haneli T.C. olacak şekilde giriniz.")
+                elif len(yeni_sifre) < 8:
+                    st.error("❌ Şifre en az 8 karakter olmalıdır.")
                 elif yeni_sifre != yeni_sifre_tekrar:
                     st.error("❌ Şifreler birbiriyle eşleşmiyor.")
                 elif not kabul:
@@ -149,7 +156,7 @@ with st.container(border=True):
                                           VALUES (:tc, :ad, :soyad, :mail, :pw, 'Kullanıcı')
                                           """, {
                                               "tc": yeni_tc, "ad": yeni_ad, "soyad": yeni_soyad,
-                                              "mail": yeni_mail, "pw": yeni_sifre
+                                              "mail": yeni_mail, "pw": hashle(yeni_sifre)
                                           })
                             st.success("🎉 Kayıt başarılı! Giriş sekmesine geçebilirsiniz.")
                             time.sleep(1.5)

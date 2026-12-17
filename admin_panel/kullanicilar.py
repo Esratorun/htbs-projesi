@@ -1,5 +1,6 @@
 import streamlit as st
 import time
+from guvenlik import hashle
 from database import get_data, execute_query
 
 
@@ -86,7 +87,7 @@ def goster():
                         sorgu = ("INSERT INTO kullanicilar (tc_kimlik, ad_soyad, email, sifre, rol, durum) "
                                  "VALUES (:tc, :ad, :email, :sifre, :rol, :durum)")
                         execute_query(sorgu, {"tc": yeni_tc, "ad": ad_temiz, "email": email_temiz,
-                                              "sifre": yeni_sifre, "rol": yeni_rol, "durum": yeni_durum})
+                                              "sifre": hashle(yeni_sifre), "rol": yeni_rol, "durum": yeni_durum})
 
                         st.balloons()
                         st.toast(f"Başarılı! {ad_temiz} eklendi.", icon="🎉")
@@ -143,14 +144,14 @@ def goster():
                         with st.form(f"edit_form_{secilen_tc}"):
                             d_ad = st.text_input("Ad Soyad", value=u_data["ad_soyad"])
                             d_email = st.text_input("E-Posta", value=u_data["email"])
-                            d_sifre = st.text_input("Şifre", value=u_data["sifre"])
+                            d_sifre = st.text_input("Yeni Şifre (değişmeyecekse boş bırakın)", type="password")
                             d_rol = st.selectbox("Rol", ["Kullanici", "Admin"],
                                                  index=0 if u_data["rol"] == "Kullanici" else 1)
 
                             if st.form_submit_button("💾 Kaydet"):
                                 execute_query(
-                                    "UPDATE kullanicilar SET ad_soyad=:ad, email=:email, sifre=:sifre, rol=:rol WHERE tc_kimlik=:tc",
-                                    {"ad": tr_to_en(d_ad), "email": tr_to_en(d_email), "sifre": d_sifre,
+                                    "UPDATE kullanicilar SET ad_soyad=:ad, email=:email, sifre=COALESCE(:sifre, sifre), rol=:rol WHERE tc_kimlik=:tc",
+                                    {"ad": tr_to_en(d_ad), "email": tr_to_en(d_email), "sifre": hashle(d_sifre) if d_sifre else None,
                                      "rol": d_rol, "tc": str(secilen_tc)})
                                 st.toast("Güncellendi!", icon="💾")
                                 time.sleep(1)

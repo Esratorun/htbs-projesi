@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import time
+from guvenlik import dogrula
 from database import get_data, execute_query
 
 st.set_page_config(page_title="HTBS | Admin Paneli", page_icon="🔐", layout="wide", initial_sidebar_state="expanded")
@@ -48,8 +49,9 @@ if not st.session_state.admin_logged_in:
             user_email = st.text_input("E-Posta Adresi", placeholder="admin@htbs.com")
             pw = st.text_input("Şifre", type="password", placeholder="••••••••")
             if st.form_submit_button("Sisteme Giriş Yap ➔"):
-                query = "SELECT * FROM kullanicilar WHERE email = :email AND sifre = :sifre AND rol = 'Admin'"
-                admin_check = get_data(query, {"email": user_email, "sifre": pw})
+                query = "SELECT * FROM kullanicilar WHERE email = :email AND rol = 'Admin'"
+                admin_check = get_data(query, {"email": user_email})
+                admin_check = admin_check[admin_check["sifre"].map(lambda s: dogrula(pw, s))] if not admin_check.empty else admin_check
                 if not admin_check.empty:
                     st.session_state.admin_logged_in = True
                     st.rerun()

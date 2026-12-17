@@ -7,7 +7,7 @@ Bu proje, modern web teknolojileri ve Python ekosistemi kullanılarak geliştiri
 * **Reaktif ve Hızlı Arayüz:** Streamlit çerçevesi ile geliştirilmiş, sayfa yenilenmesine gerek kalmadan çalışan etkileşimli kullanıcı deneyimi.
 * **Dinamik Koltuk Kilitleme (Concurrency Control):** Eşzamanlı bilet alımlarında aynı koltuğun iki kişiye satılmasını önleyen, SQLAlchemy tabanlı işlem bütünlüğü (Transaction) mimarisi.
 * **Rol Bazlı Erişim (RBAC):** "Yolcu" ve "Sistem Yöneticisi" için tamamen izole edilmiş özel paneller ve yetkilendirme altyapısı.
-* **Üst Düzey Veri Güvenliği:** Bcrypt algoritması ile şifrelenmiş parola yönetimi, SQL Enjeksiyon koruması ve güvenli Streamlit oturum (Session State) kontrolü.
+* **Üst Düzey Veri Güvenliği:** PBKDF2 ile özetlenmiş parola saklama, SQL Enjeksiyon koruması ve güvenli Streamlit oturum (Session State) kontrolü.
 * **Esnek Veri Tabanı Mimarisi:** PostgreSQL ve SQLAlchemy ORM kullanılarak inşa edilmiş, Alembic ile sürüm kontrolü sağlanan ilişkisel veri tabanı tasarımı.
 
 ## 🛠️ Teknoloji Yığını (Tech Stack)
@@ -16,7 +16,7 @@ Bu proje, modern web teknolojileri ve Python ekosistemi kullanılarak geliştiri
 * **Kullanıcı Arayüzü (Frontend):** Streamlit, HTML5, CSS3
 * **Kalıcılık Katmanı (Veri Tabanı):** PostgreSQL 15.x
 * **ORM ve Şema Yönetimi:** SQLAlchemy & Alembic
-* **Güvenlik Kriptografisi:** passlib (Bcrypt)
+* **Güvenlik Kriptografisi:** PBKDF2 (Python hashlib)
 
 ## 📦 Kurulum ve Çalıştırma Rehberi
 
